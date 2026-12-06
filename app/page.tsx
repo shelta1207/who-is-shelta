@@ -1,10 +1,18 @@
+"use client";
+
+import { useState } from "react";
 export default function Home() {
+    const [isImageOpen, setIsImageOpen] = useState(false);
   return (
     <main className="min-h-screen bg-[#F7F6F2] text-[#252C38]">
       {/* Header */}
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-8 py-8">
-        <a href="/" className="text-xl font-semibold tracking-[0.2em]">
-          SHELTA<span className="text-[#7894A8]">.</span>
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
+               <a href="/" className="inline-flex items-center">
+          <img
+            src="/images/shelta-logo.png"
+            alt="SHELTA"
+            className="h-14 w-auto object-contain"
+          />
         </a>
 
         <span className="text-xs tracking-[0.2em] text-gray-500">
@@ -13,8 +21,8 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-8 pb-32 pt-24">
-        <p className="mb-8 text-sm tracking-[0.3em] text-[#7894A8]"></p>
+      <section className="mx-auto max-w-7xl px-8 pb-32 pt-10">
+      
 
         <h1 className="whitespace-nowrap text-5xl font-light leading-tight tracking-tight md:text-8xl">
           Who is <span className="font-semibold">Shelta?</span>
@@ -67,7 +75,7 @@ export default function Home() {
             <li>・実はアメリカからの帰国子女</li>
           </ul>
         </div>
-
+      
         <a
           href="#contents"
           className="mt-14 inline-block rounded-full bg-[#252C38] px-10 py-4 text-sm text-white transition hover:bg-[#7894A8]"
@@ -75,7 +83,69 @@ export default function Home() {
           EXPLORE MORE　↓
         </a>
       </section>
+ {/* Profile Movie */}
+      <section className="px-6 py-24">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-10 text-center">
+            <p className="text-sm tracking-[0.3em] text-blue-600">
+              PROFILE MOVIE
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-wide text-gray-900">
+              Meet Shelta
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-gray-600">
+              文章だけでは伝わらない、Sheltaの雰囲気を動画で紹介します。
+            </p>
+          </div>
 
+          <div className="overflow-hidden rounded-xl bg-black shadow-lg">
+            <div className="aspect-video">
+              <iframe
+                className="h-full w-full"
+                src="https://www.youtube.com/embed/WayHlgcIiCU"
+                title="Who is Shelta? - Profile Movie"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+            {/* Get to Know Shelta */}
+      <section className="border-t border-gray-200 px-8 py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-4xl">
+            <div className="mb-8">
+              <p className="text-xs tracking-[0.3em] text-[#7894A8]">
+                GET TO KNOW SHELTA
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold text-[#252C38] md:text-3xl">
+                Sheltaって、こんな人。
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-gray-500">
+                性格や趣味、交流スタイルなど、Sheltaのことをもう少し詳しく紹介します。
+              </p>
+            </div>
+
+           <button
+  type="button"
+  onClick={() => setIsImageOpen(true)}
+  className="block w-full cursor-zoom-in"
+  aria-label="紹介画像を拡大する"
+>
+  <img
+    src="/images/profile-introduction.png"
+    alt="Sheltaの自己紹介・性格・趣味・交流スタイル"
+    className="h-auto w-full rounded-lg"
+  />
+  <p className="mt-3 text-center text-xs text-gray-400">
+    タップして拡大　↗
+  </p>
+</button>
+          </div>
+        </div>
+      </section>
       {/* Social & Links */}
       <section className="border-t border-[#e5e5e5] bg-[#faf9f6] px-8 py-24">
         <div className="mx-auto max-w-7xl">
@@ -171,7 +241,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+     
       {/* Contents */}
       <section
         id="contents"
@@ -245,11 +315,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
+          {/* Footer */}
       <footer className="px-8 py-12 text-center">
-        <p className="text-lg font-semibold tracking-[0.2em]">
-          SHELTA.
-        </p>
+        <a href="/" className="inline-block">
+          <img
+            src="/images/shelta-logo.png"
+            alt="SHELTA"
+            className="mx-auto h-20 w-auto object-contain"
+          />
+        </a>
         <p className="mt-3 text-xs tracking-widest text-gray-400">
           THANK YOU FOR VISITING.
         </p>
@@ -257,6 +331,28 @@ export default function Home() {
           © 2026 Shelta. All Rights Reserved.
         </p>
       </footer>
+          {isImageOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3"
+          onClick={() => setIsImageOpen(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setIsImageOpen(false)}
+            className="absolute right-5 top-5 z-10 text-3xl text-white"
+            aria-label="閉じる"
+          >
+            ×
+          </button>
+
+          <img
+            src="/images/profile-introduction.png"
+            alt="Sheltaの自己紹介・性格・趣味・交流スタイル"
+            className="max-h-[90vh] max-w-full rounded-lg object-contain"
+            onClick={(event) => event.stopPropagation()}
+          />
+        </div>
+      )}
     </main>
   );
 }
