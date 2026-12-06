@@ -146,7 +146,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Social & Links */}
+            {/* Social & Links */}
       <section className="border-t border-[#e5e5e5] bg-[#faf9f6] px-8 py-24">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-xs tracking-[0.25em] text-[#7894a8]">
@@ -161,6 +161,7 @@ export default function Home() {
             気になるところがあれば、ぜひ覗いてみてください！
           </p>
 
+          {/* SNS Links */}
           <div className="grid gap-12 md:grid-cols-2">
             {/* PERSONAL ACCOUNTS */}
             <div>
@@ -233,10 +234,40 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="block text-[#526174] hover:text-[#7894a8]"
                 >
-                  しゅぷりむ～ん YouTube{" "}
+                  しゅぷりむ～ん YouTube
                   <span className="float-right">↗</span>
                 </a>
               </div>
+            </div>
+          </div>
+
+          {/* Discord Community */}
+          <div className="mt-16 overflow-hidden rounded-2xl bg-[#5865F2] p-8 text-white md:p-10">
+            <p className="text-xs font-semibold tracking-[0.25em] text-white/70">
+              OFFICIAL DISCORD COMMUNITY
+            </p>
+
+            <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h3 className="text-2xl font-bold md:text-3xl">
+                  🏠 Shelta’s Shelter
+                </h3>
+
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-white/90">
+                  ゲーム・音楽・アニメ・創作・日常の雑談まで。
+                  好きなことを語り合える、自由な交流コミュニティです。
+                  初めての方も大歓迎！
+                </p>
+              </div>
+
+              <a
+                href="https://discord.gg/2qNRgzpmyw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#5865F2] transition hover:bg-gray-100"
+              >
+                Discordに参加する ↗
+              </a>
             </div>
           </div>
         </div>
@@ -259,7 +290,7 @@ export default function Home() {
           <p className="mt-5 text-gray-500">
             気になるところから、自由に覗いてみてください。
           </p>
-
+{/* Discord Community */}
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             <a
               href="/questions"
